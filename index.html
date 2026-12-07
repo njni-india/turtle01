@@ -229,6 +229,14 @@ section,.sec,.stage,footer,form{border-top:0!important}
 .no-3d .fallback.fallback-stage{width:min(44vh,300px,62vw)}
 .hero-stage.no-3d .fallback{height:auto;width:min(calc(max(260px,100svh - 420px) * .81),62vw);max-width:100%;padding-top:0}
 .apps-model{display:block;width:100%;height:340px;margin-top:40px;background:transparent}
+
+/* First screen: title, model and caption all fit inside one screen. */
+.hero{padding-top:clamp(96px,11vh,118px);min-height:0}
+.hero h1{margin-top:clamp(6px,1.5vh,20px)}
+.hero-stage{flex:0 0 auto;min-height:0;margin-top:0;height:max(200px,calc(100svh - 440px))}
+.hero-model{height:max(200px,calc(100svh - 440px))}
+.hero-foot{padding:16px var(--pad) 20px}
+@media (max-width:600px){.hero-foot{padding:16px var(--pad) 22px}}
 </style>
 </head>
 <body>
