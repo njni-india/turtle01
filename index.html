@@ -220,6 +220,15 @@ section,.sec,.stage,footer,form{border-top:0!important}
 .hero{min-height:100svh}
 .hero-stage{height:max(260px,calc(100svh - 420px));position:relative;display:flex;align-items:center;justify-content:center}
 .hero-model{width:100%;height:100%;min-height:0}
+
+/* The 3D model appears only in the Applications section. Elsewhere the drone icon stands in for it. */
+.fallback{display:none;color:var(--text);margin:0 auto;height:auto;max-width:100%}
+.no-3d model-viewer{display:none}
+.no-3d .viewer-status{display:none}
+.no-3d .fallback{display:block}
+.no-3d .fallback.fallback-stage{width:min(44vh,300px,62vw)}
+.hero-stage.no-3d .fallback{height:auto;width:min(calc(max(260px,100svh - 420px) * .81),62vw);max-width:100%;padding-top:0}
+.apps-model{display:block;width:100%;height:340px;margin-top:40px;background:transparent}
 </style>
 </head>
 <body>
@@ -281,7 +290,7 @@ section,.sec,.stage,footer,form{border-top:0!important}
 
 <!-- PRODUCT STORY -->
 <div class="stage" id="engineering-stage">
-  <div class="stage-sticky no-3d">
+  <div class="stage-sticky">
     <div>
       <div class="eyebrow">02 · Product architecture</div>
       <ul class="chapters" id="chapters" style="margin-top:34px">
@@ -291,7 +300,6 @@ section,.sec,.stage,footer,form{border-top:0!important}
         <li data-i="3"><i>04</i><div><b>Swappable battery</b><span>The battery swaps out in the field, so operators can change packs and keep the platform flying between missions.</span></div></li>
       </ul>
     </div>
-    <svg class="fallback fallback-stage" viewBox="0 0 544 672" aria-hidden="true" focusable="false"><use href="#drone-icon"/></svg>
     <model-viewer class="stage-model" id="stageModel" src="assets/turtle-one.glb" alt="TURTLE ONE™ product detail, scroll-driven" shadow-intensity="1" environment-image="neutral" exposure="1.15" interaction-prompt="none" disable-zoom autoplay loading="lazy" camera-orbit="0deg 75deg auto"></model-viewer>
     <div class="progress"><i id="bar"></i></div>
   </div>
@@ -339,6 +347,7 @@ section,.sec,.stage,footer,form{border-top:0!important}
       <div class="eyebrow">04 · Applications for India</div>
       <h2 class="display" data-speed="0.04">One unit. Five missions.</h2>
       <p class="lead">TURTLE ONE™ works one mission at a time, from one controller. Pick the mission, and the unit does the rest.</p>
+      <model-viewer class="apps-model" src="assets/turtle-one.glb" alt="TURTLE ONE™ 3D model" autoplay camera-orbit="30deg 72deg auto" shadow-intensity="1" environment-image="neutral" exposure="1.15" interaction-prompt="none" disable-zoom loading="lazy"></model-viewer>
     </div>
     <div class="apps">
       <article class="reveal"><svg class="app-track" viewBox="0 0 280 130" role="img" aria-label="A drone flies through a room doorway"><path d="M30 92 L110 92 L110 40 L240 40 L110 40 L110 92 Z" fill="none" stroke="#8c9196" stroke-width="1" stroke-dasharray="4 5"/><circle cx="110" cy="92" r="3" fill="#1fb34a"/><circle cx="110" cy="40" r="3" fill="#1fb34a"/><g><animateMotion dur="9s" repeatCount="indefinite" path="M30 92 L110 92 L110 40 L240 40 L110 40 L110 92 Z" rotate="auto"/><use href="#drone-icon" x="-18" y="-23" width="36" height="44"/></g></svg><div class="app-meta"><span>01</span><span class="app-code">ROOM</span></div><h3>Room entry</h3><p class="app-line">Enters a room first.</p><p class="app-body">Live video and human detection, so the team knows what is inside before it enters.</p><ul class="app-tags"><li>Live video</li><li>Human detection</li><li>Compact</li></ul></article>
